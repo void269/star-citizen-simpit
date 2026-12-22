@@ -1,0 +1,19 @@
+# Compiled binaries
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Go test binaries
+*.test
+
+# Coverage output
+coverage.out
+
+# Build directories
+/build/
+/dist/
+
+# Local configuration and secrets
+.env
+.env.local
