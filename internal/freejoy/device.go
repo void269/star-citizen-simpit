@@ -29,7 +29,11 @@ func DiscoverDevice() (string, error) {
 	return devicePath, err
 }
 
-//Open the connection
+// Open the connection
+func OpenDevice(devicePath string) (*hid.Device, error) {
+	connection, err := hid.OpenPath(devicePath)
+	return connection, err
+}
 
 //Send 64 byte LED report
 

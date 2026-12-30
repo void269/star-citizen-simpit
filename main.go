@@ -10,6 +10,7 @@ func main() {
 	fmt.Println("Star Citizen Simpit")
 	fmt.Println("Discovering Freejoy device...")
 	devicePath, err := freejoy.DiscoverDevice()
-	fmt.Printf(devicePath)
+	fmt.Println(devicePath)
+	fmt.Println(err)
 	fmt.Println("Initializing application...")
 }
