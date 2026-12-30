@@ -24,4 +24,7 @@ func TestBuildLEDReport(test *testing.T) {
 func TestBuildLEDReportLittleEndian(test *testing.T) {
 	var state uint32 = 0x00123456
 	report := BuildLEDReport(state)
+	if report[1] != 0x56 {
+		test.Errorf("Byte %d: Expected LED State ID 0x56 but received 0x%02X", 1, report[1])
+	}
 }
