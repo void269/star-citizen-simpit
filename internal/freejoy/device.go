@@ -37,4 +37,8 @@ func OpenDevice(devicePath string) (*hid.Device, error) {
 
 //Send 64 byte LED report
 
-//Close connection
+// Close connection
+func CloseDevice(connection *hid.Device) error {
+	err := connection.Close()
+	return err
+}

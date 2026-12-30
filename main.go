@@ -9,8 +9,27 @@ import (
 func main() {
 	fmt.Println("Star Citizen Simpit")
 	fmt.Println("Discovering Freejoy device...")
+
 	devicePath, err := freejoy.DiscoverDevice()
-	fmt.Println(devicePath)
-	fmt.Println(err)
-	fmt.Println("Initializing application...")
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+
+	connection, err := freejoy.OpenDevice(devicePath)
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	} else {
+		fmt.Println("Freejoy device connected successfully!")
+	}
+
+	err = freejoy.CloseDevice(connection)
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	} else {
+		fmt.Println("Freejoy device disconnected successfully!")
+	}
+
 }
