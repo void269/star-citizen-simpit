@@ -36,10 +36,35 @@ func main() {
 	}()
 
 	//send LED report
-	state := freejoy.LEDNAV | freejoy.LEDSCM | freejoy.LEDShipPwr | freejoy.LEDEngPwr | freejoy.LEDShldPwr | freejoy.LEDWepPwr
-	state = state &^ freejoy.LEDWepPwr
-	err = freejoy.SendLEDState(connection, state)
-	if err != nil {
-		fmt.Println("Error sending LED state:", err)
+	var state uint32
+	for {
+		var command string
+		_, err := fmt.Scanln(&command)
+		if err != nil {
+			fmt.Println("Error reading input command:", err)
+			return
+		}
+		switch command {
+		case "nav":
+			state = freejoy.SetLEDState(state, freejoy.LEDNAV, true) // Enable NAV LED
+		case "scm":
+			state = freejoy.SetLEDState(state, freejoy.LEDSCM, true) // Enable SCM LED
+		case "power":
+			state = freejoy.SetLEDState(state, freejoy.LEDShipPwr, true) // Enable Ship Power LED
+		case "off":
+			state = 0 // Turn off all LEDs
+		case "exit":
+			fmt.Println("Exiting...")
+			return
+		default:
+			fmt.Println("Unknown command. Available commands: nav, scm, power, off, exit - Received:", command)
+			continue
+		}
+
+		err = freejoy.SendLEDState(connection, state)
+		if err != nil {
+			fmt.Println("Error sending LED report:", err)
+			return
+		}
 	}
 }

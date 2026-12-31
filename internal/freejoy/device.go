@@ -45,6 +45,7 @@ func CloseDevice(connection *hid.Device) error {
 }
 
 func SendLEDReport(connection *hid.Device, report []byte) error {
+	fmt.Printf("Sending HID report: % X\n", report)
 	bytesWritten, err := connection.Write(report)
 	if err != nil {
 		return err
