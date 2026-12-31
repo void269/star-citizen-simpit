@@ -43,9 +43,12 @@ func TestSetLEDState(test *testing.T) {
 	}
 
 	for _, tc := range testCases {
-		result := SetLEDState(tc.state, tc.mask, tc.enabled)
-		if result != tc.expected {
-			test.Errorf("Test case '%s': Expected state to be 0x%02X but received 0x%02X", tc.name, tc.expected, result)
-		}
+		test.Run(tc.name, func(t *testing.T) {
+			result := SetLEDState(tc.state, tc.mask, tc.enabled)
+			if result != tc.expected {
+				t.Errorf("Test case '%s': Expected state to be 0x%02X but received 0x%02X", tc.name, tc.expected, result)
+			}
+		})
+
 	}
 }
