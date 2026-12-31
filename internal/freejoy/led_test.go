@@ -2,38 +2,50 @@ package freejoy
 
 import "testing"
 
-func TestSetLEDStateEnable(test *testing.T) {
-	state := uint32(0x00)
-	mask := LEDShipPwr
-	result := SetLEDState(state, mask, true)
-	if result != mask {
-		test.Errorf("Expected state to be 0x%02X but received 0x%02X", mask, result)
+func TestSetLEDState(test *testing.T) {
+	type testCase struct {
+		name     string
+		state    uint32
+		mask     uint32
+		enabled  bool
+		expected uint32
 	}
-}
 
-func TestSetLEDStateDisable(test *testing.T) {
-	state := LEDShipPwr | LEDEngPwr
-	mask := LEDShipPwr
-	result := SetLEDState(state, mask, false)
-	if result != LEDEngPwr {
-		test.Errorf("Expected state to be 0x%02X but received 0x%02X", LEDEngPwr, result)
+	testCases := []testCase{
+		{
+			name:     "Enable",
+			state:    0,
+			mask:     LEDShipPwr,
+			enabled:  true,
+			expected: LEDShipPwr,
+		},
+		{
+			name:     "Disable",
+			state:    LEDShipPwr | LEDEngPwr,
+			mask:     LEDShipPwr,
+			enabled:  false,
+			expected: LEDEngPwr,
+		},
+		{
+			name:     "AlreadyEnabled",
+			state:    LEDShipPwr,
+			mask:     LEDShipPwr,
+			enabled:  true,
+			expected: LEDShipPwr,
+		},
+		{
+			name:     "AlreadyDisabled",
+			state:    LEDEngPwr,
+			mask:     LEDShipPwr,
+			enabled:  false,
+			expected: LEDEngPwr,
+		},
 	}
-}
 
-func TestSetLEDStateAlreadyEnabled(test *testing.T) {
-	state := LEDShipPwr
-	mask := LEDShipPwr
-	result := SetLEDState(state, mask, true)
-	if result != mask {
-		test.Errorf("Expected state to be 0x%02X but received 0x%02X", mask, result)
-	}
-}
-
-func TestSetLEDStateAlreadyDisabled(test *testing.T) {
-	state := LEDEngPwr
-	mask := LEDShipPwr
-	result := SetLEDState(state, mask, false)
-	if result != state {
-		test.Errorf("Expected state to be 0x%02X but received 0x%02X", state, result)
+	for _, tc := range testCases {
+		result := SetLEDState(tc.state, tc.mask, tc.enabled)
+		if result != tc.expected {
+			test.Errorf("Test case '%s': Expected state to be 0x%02X but received 0x%02X", tc.name, tc.expected, result)
+		}
 	}
 }
