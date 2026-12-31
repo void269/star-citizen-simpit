@@ -54,3 +54,8 @@ func SendLEDReport(connection *hid.Device, report []byte) error {
 	}
 	return nil
 }
+
+func SendLEDState(connection *hid.Device, state uint32) error {
+	report := BuildLEDReport(state)
+	return SendLEDReport(connection, report[:])
+}
