@@ -11,6 +11,7 @@ import (
 func DiscoverDevice() (string, error) {
 	devicePath := ""
 	err := hid.Enumerate(VendorID, ProductID, func(info *hid.DeviceInfo) error {
+		fmt.Printf("Interface: %d, Path: %s\n", info.InterfaceNbr, info.Path)
 		if info.InterfaceNbr == InterfaceNumber {
 			devicePath = info.Path
 		}
@@ -41,4 +42,15 @@ func OpenDevice(devicePath string) (*hid.Device, error) {
 func CloseDevice(connection *hid.Device) error {
 	err := connection.Close()
 	return err
+}
+
+func SendLEDReport(connection *hid.Device, report []byte) error {
+	bytesWritten, err := connection.Write(report)
+	if err != nil {
+		return err
+	}
+	if bytesWritten != len(report) {
+		return fmt.Errorf("Expected to write %d bytes, but wrote %d", len(report), bytesWritten)
+	}
+	return nil
 }

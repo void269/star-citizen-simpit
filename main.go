@@ -24,6 +24,14 @@ func main() {
 		fmt.Println("Freejoy device connected successfully!")
 	}
 
+	report := freejoy.BuildLEDReport(0x00000008)
+	err = freejoy.SendLEDReport(connection, report[:])
+	if err != nil {
+		fmt.Println("Error sending LED report:", err)
+	} else {
+		fmt.Println("LED report sent successfully!")
+	}
+
 	err = freejoy.CloseDevice(connection)
 	if err != nil {
 		fmt.Println("Error:", err)
