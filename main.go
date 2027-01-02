@@ -45,7 +45,7 @@ func main() {
 			fmt.Println("Error reading input command:", err)
 			return
 		}
-		state, sendReport, shouldExit = processCommand(command, state) // Process the command and get the updated state, whether to send report, and whether to exit
+		state, sendReport, shouldExit = processCommand(state, command) // Process the command and get the updated state, whether to send report, and whether to exit
 		if shouldExit {
 			fmt.Println("Exiting...")
 			return
@@ -55,7 +55,7 @@ func main() {
 			continue
 		}
 
-		err = freejoy.SendLEDState(connection, state)
+		err = freejoy.SendLEDState(state, connection)
 		if err != nil {
 			fmt.Println("Error sending LED report:", err)
 			return
@@ -63,7 +63,7 @@ func main() {
 	}
 }
 
-func processCommand(command string, state uint32) (uint32, bool, bool) { // Returns updated state, whether to send report, and whether to exit
+func processCommand(state uint32, command string) (uint32, bool, bool) { // Returns updated state, whether to send report, and whether to exit
 	switch command {
 	case "nav":
 		return freejoy.SetLEDState(state, freejoy.LEDNAV, true), true, false // Enable NAV LED
