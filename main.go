@@ -37,6 +37,7 @@ func main() {
 
 	//send LED report
 	var state uint32
+	var sendReport, shouldExit bool
 	for {
 		var command string
 		_, err := fmt.Scanln(&command)
@@ -44,20 +45,13 @@ func main() {
 			fmt.Println("Error reading input command:", err)
 			return
 		}
-		switch command {
-		case "nav":
-			state = freejoy.SetLEDState(state, freejoy.LEDNAV, true) // Enable NAV LED
-		case "scm":
-			state = freejoy.SetLEDState(state, freejoy.LEDSCM, true) // Enable SCM LED
-		case "power":
-			state = freejoy.SetLEDState(state, freejoy.LEDShipPwr, true) // Enable Ship Power LED
-		case "off":
-			state = 0 // Turn off all LEDs
-		case "exit":
+		state, sendReport, shouldExit = processCommand(command, state) // Process the command and get the updated state, whether to send report, and whether to exit
+		if shouldExit {
 			fmt.Println("Exiting...")
 			return
-		default:
-			fmt.Println("Unknown command. Available commands: nav, scm, power, off, exit - Received:", command)
+		}
+		if !sendReport {
+			fmt.Println("No report to send for command:", command)
 			continue
 		}
 
@@ -66,5 +60,22 @@ func main() {
 			fmt.Println("Error sending LED report:", err)
 			return
 		}
+	}
+}
+
+func processCommand(command string, state uint32) (uint32, bool, bool) { // Returns updated state, whether to send report, and whether to exit
+	switch command {
+	case "nav":
+		return freejoy.SetLEDState(state, freejoy.LEDNAV, true), true, false // Enable NAV LED
+	case "scm":
+		return freejoy.SetLEDState(state, freejoy.LEDSCM, true), true, false // Enable SCM LED
+	case "power":
+		return freejoy.SetLEDState(state, freejoy.LEDShipPwr, true), true, false // Enable Ship Power LED
+	case "off":
+		return 0, true, false // Turn off all LEDs
+	case "exit":
+		return state, false, true // Exit command
+	default:
+		return state, false, false // No change to state and no report to send
 	}
 }
